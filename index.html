@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaceman Academy — Amino Acids Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#3D4FE0;
+  --brand-dark:#1E2875;
+  --brand-darker:#11154A;
+  --brand-bg:#EEF1FE;
+  --brand-border:#C7D2FE;
+  --page-bg:#F4F6FC;
+  --green:#16A34A; --green-bg:#DCFCE7;
+  --red:#DC2626; --red-bg:#FEE2E2;
+  --amber:#D97706; --amber-bg:#FEF3C7;
+  --gray:#6B7280; --gray-bg:#F3F4F6;
+  --border:#E5E7EB;
+  --text:#1F2937; --text2:#4B5563; --text3:#9CA3AF;
+  --white:#fff;
+  --radius:18px;
+  --shadow:0 1px 3px rgba(20,30,80,.06),0 10px 28px rgba(20,30,80,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--page-bg);
+  background-image:radial-gradient(circle, rgba(61,79,224,0.08) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--text);
+  min-height:100vh;
+  -webkit-user-select:none; user-select:none;
+}
+.screen{display:none; min-height:100vh;}
+.screen.active{display:block;}
+button{font-family:inherit;}
+input{font-family:inherit; -webkit-user-select:text; user-select:text;}
+
+/* ── TOPBAR ── */
+.topbar{display:flex; justify-content:space-between; align-items:center; padding:14px 32px; background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;}
+.topbar-left{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.logo-text{font-size:20px; font-weight:800; color:var(--brand-dark); letter-spacing:-.5px;}
+.logo-sub{font-size:10px; font-weight:600; color:var(--text3); letter-spacing:.1em; text-transform:uppercase; display:block; margin-top:-2px;}
+.topbar-sep{color:var(--border); font-weight:300;}
+.topbar-testname{color:var(--text2); font-weight:600; font-size:15px;}
+.topbar-right{display:flex; align-items:center; gap:12px;}
+.timer-pill{background:var(--brand-bg); color:var(--brand-dark); font-weight:700; padding:9px 18px; border-radius:999px; display:flex; align-items:center; gap:6px; font-size:14px;}
+.timer-pill.warn{background:var(--red-bg); color:var(--red);}
+.btn-submit-top{background:var(--brand-dark); color:#fff; font-weight:700; padding:11px 24px; border-radius:10px; border:none; cursor:pointer; font-size:14px;}
+.btn-submit-top:hover{background:var(--brand-darker);}
+.vio-pill{background:var(--red-bg); color:var(--red); font-weight:700; padding:8px 14px; border-radius:999px; font-size:12.5px;}
+
+/* ── LOGIN ── */
+.login-wrap{max-width:420px; margin:90px auto; background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:44px 40px; text-align:center;}
+.login-title{font-size:22px; font-weight:800; color:var(--brand-dark); margin-bottom:6px;}
+.login-badge{display:inline-block; background:var(--brand-bg); color:var(--brand); font-weight:700; font-size:11px; letter-spacing:.1em; padding:5px 14px; border-radius:999px; margin-bottom:24px; text-transform:uppercase;}
+.login-sub{color:var(--text3); font-size:14px; margin-bottom:28px;}
+.login-field{margin-bottom:16px; text-align:left;}
+.login-field label{display:block; font-size:13px; font-weight:600; color:var(--text2); margin-bottom:6px;}
+.login-field input{width:100%; padding:13px 16px; border:1.5px solid var(--border); border-radius:10px; font-size:15px;}
+.login-field input:focus{outline:none; border-color:var(--brand);}
+.login-error{color:var(--red); font-size:13px; margin:-4px 0 14px; display:none; text-align:left;}
+.btn-login{width:100%; padding:16px; border:none; border-radius:12px; font-size:15px; font-weight:700; cursor:not-allowed; background:#C7CBE0; color:#fff; margin-top:8px; transition:.2s;}
+.btn-login.enabled{background:var(--brand-dark); cursor:pointer;}
+.btn-login.enabled:hover{background:var(--brand-darker);}
+.login-meta{margin-top:20px; font-size:12px; color:var(--text3);}
+
+/* ── EXAM SCREEN ── */
+.exam-wrap{display:grid; grid-template-columns:1fr 320px; gap:24px; max-width:1180px; margin:24px auto 60px; padding:0 24px; position:relative; z-index:1;}
+.stabs{display:flex; gap:10px; margin-bottom:16px;}
+.stab{flex:1; text-align:center; padding:13px; border-radius:12px; background:#fff; border:1.5px solid var(--border); color:var(--text2); font-weight:700; font-size:13.5px; cursor:pointer; box-shadow:var(--shadow);}
+.stab.active{background:var(--brand-dark); color:#fff; border-color:var(--brand-dark);}
+.stab-badge{display:block; font-size:11px; font-weight:600; opacity:.75; margin-top:3px;}
+.qcard{background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:32px 36px;}
+.qcard-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:10px;}
+.qcard-top-left{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+.topic-tag{background:var(--brand-bg); color:var(--brand); font-weight:700; font-size:11.5px; letter-spacing:.05em; padding:6px 14px; border-radius:8px; text-transform:uppercase;}
+.qnum{font-weight:700; color:var(--text); font-size:15px;}
+.marks-badge{font-size:13px; font-weight:700; white-space:nowrap;}
+.marks-pos{color:var(--green);}
+.marks-neg{color:var(--red);}
+.qtext{font-size:17px; color:var(--text); line-height:1.7; margin-bottom:28px; white-space:pre-line;}
+.opt{display:flex; align-items:center; gap:14px; padding:16px 18px; border:1.5px solid var(--border); border-radius:12px; margin-bottom:12px; cursor:pointer; transition:.13s;}
+.opt:hover{border-color:var(--brand-border); background:#FAFBFF;}
+.opt.selected{background:var(--brand-bg); border-color:var(--brand);}
+.opt-badge{width:30px; height:30px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--text2); flex-shrink:0; background:#fff;}
+.opt.selected .opt-badge{background:var(--brand); color:#fff; border-color:var(--brand);}
+.opt-text{font-size:15px; color:var(--text); line-height:1.5;}
+.qcard-actions{display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:22px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px;}
+.actions-left{display:flex; gap:10px;}
+.actions-right{display:flex; gap:10px;}
+.btn-mark{background:var(--amber-bg); color:var(--amber); border:1px solid #FDE68A; font-weight:700; padding:11px 18px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-mark.active{background:var(--amber); color:#fff; border-color:var(--amber);}
+.btn-clear{background:var(--red-bg); color:var(--red); border:1px solid #FECACA; font-weight:700; padding:11px 18px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-prev{background:var(--gray-bg); color:var(--text3); border:1px solid var(--border); font-weight:700; padding:11px 24px; border-radius:10px; cursor:not-allowed; font-size:13.5px;}
+.btn-prev.enabled{color:var(--text2); cursor:pointer;}
+.btn-prev.enabled:hover{background:var(--border);}
+.btn-next{background:var(--brand-dark); color:#fff; border:none; font-weight:700; padding:11px 28px; border-radius:10px; cursor:pointer; font-size:13.5px;}
+.btn-next:hover{background:var(--brand-darker);}
+.btn-move{background:var(--amber); color:#fff;}
+.btn-move:hover{background:#B45309;}
+
+.sidebar{background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:24px; height:fit-content; position:sticky; top:84px;}
+.sb-title{font-weight:800; color:var(--brand-dark); font-size:16px; margin-bottom:16px;}
+.sb-legend{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:20px;}
+.sb-legend-item{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--text2); font-weight:500;}
+.sb-swatch{width:13px; height:13px; border-radius:3px; flex-shrink:0;}
+.palette-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:20px;}
+.pnum{aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; cursor:pointer; border:1.5px solid var(--border); background:#fff; color:var(--text2);}
+.pnum.current{border-color:var(--brand-dark); box-shadow:0 0 0 2px var(--brand-bg);}
+.pnum.not-answered{background:var(--red-bg); color:var(--red); border-color:transparent;}
+.pnum.answered{background:var(--green); color:#fff; border-color:transparent;}
+.pnum.marked{background:var(--amber); color:#fff; border-color:transparent;}
+.btn-submit-side{width:100%; background:var(--brand-dark); color:#fff; font-weight:700; padding:15px; border:none; border-radius:12px; cursor:pointer; font-size:14.5px;}
+.btn-submit-side:hover{background:var(--brand-darker);}
+
+/* ── WATERMARK ── */
+.wm-overlay{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;}
+.wm-row{display:flex; white-space:nowrap; opacity:.05; gap:80px; margin-bottom:90px; transform:rotate(-30deg); transform-origin:left center;}
+.wm-row span{font-size:18px; font-weight:700; color:var(--brand-dark); letter-spacing:.05em;}
+
+/* ── WARNING OVERLAY ── */
+#warning-overlay{display:none; position:fixed; inset:0; background:rgba(17,21,74,.55); z-index:200; align-items:center; justify-content:center;}
+.warning-box{background:#fff; border-radius:18px; padding:34px 38px; max-width:420px; text-align:center; box-shadow:var(--shadow);}
+.warning-icon{font-size:38px; margin-bottom:10px;}
+.warning-title{font-size:18px; font-weight:800; color:var(--red); margin-bottom:10px;}
+.warning-body{font-size:14px; color:var(--text2); line-height:1.6; margin-bottom:22px;}
+.warning-btn{background:var(--brand-dark); color:#fff; border:none; padding:12px 30px; border-radius:10px; font-weight:700; cursor:pointer; font-size:14px;}
+
+/* ── ALERT MODAL ── */
+#alert-overlay{display:none; position:fixed; inset:0; background:rgba(17,21,74,.5); z-index:201; align-items:center; justify-content:center;}
+.alert-box{background:#fff; border-radius:16px; padding:28px 32px; max-width:380px; text-align:center; box-shadow:var(--shadow);}
+.alert-box p{font-size:14.5px; color:var(--text2); line-height:1.6; margin-bottom:18px;}
+.alert-btn{background:var(--brand-dark); color:#fff; border:none; padding:11px 28px; border-radius:10px; font-weight:700; cursor:pointer;}
+
+/* ── RESULT SCREEN ── */
+.result-wrap{max-width:900px; margin:36px auto 60px; padding:0 24px;}
+.score-card{background:linear-gradient(135deg,var(--brand-dark),var(--brand-darker)); border-radius:20px; padding:44px 48px; color:#fff; position:relative; overflow:hidden; text-align:center; margin-bottom:24px;}
+.score-card::after{content:"🧬"; position:absolute; right:-10px; bottom:-30px; font-size:160px; opacity:.07; transform:rotate(-12deg);}
+.score-eyebrow{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.55); font-weight:700; position:relative; z-index:1;}
+.score-big-row{display:flex; align-items:baseline; justify-content:center; gap:6px; margin:10px 0; position:relative; z-index:1;}
+.score-big{font-size:54px; font-weight:800; line-height:1;}
+.score-max{font-size:24px; font-weight:500; color:rgba(255,255,255,.55);}
+.score-msg{font-size:14.5px; color:rgba(255,255,255,.88); max-width:480px; margin:0 auto; position:relative; z-index:1; line-height:1.6;}
+.stat-grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px;}
+.stat4{background:#fff; border-radius:16px; padding:22px 10px; text-align:center; box-shadow:var(--shadow);}
+.stat4-val{font-size:25px; font-weight:800;}
+.stat4-lbl{font-size:10.5px; letter-spacing:.06em; color:var(--text3); text-transform:uppercase; margin-top:5px; font-weight:600;}
+.tier-card{background:#fff; border-radius:18px; padding:30px 32px; box-shadow:var(--shadow); margin-bottom:24px; text-align:center;}
+.tier-badge{display:inline-block; padding:9px 22px; border-radius:999px; font-weight:800; font-size:14px; margin-bottom:14px;}
+.tier-msg{font-size:15px; color:var(--text2); line-height:1.65; max-width:580px; margin:0 auto;}
+
+.topic-block{background:#fff; border-radius:18px; padding:28px 32px; box-shadow:var(--shadow); margin-bottom:24px;}
+.topic-block-hdr{font-size:16px; font-weight:800; color:var(--brand-dark); margin-bottom:18px;}
+.topic-bar-row{margin-bottom:16px;}
+.topic-bar-label{display:flex; justify-content:space-between; font-size:13.5px; color:var(--text2); margin-bottom:7px; font-weight:600;}
+.topic-bar-track{height:9px; background:var(--gray-bg); border-radius:6px; overflow:hidden;}
+.topic-bar-fill{height:100%; background:var(--brand); border-radius:6px; transition:width .4s;}
+
+/* ── PERFORMANCE REVIEW (compact, no full question) ── */
+.perf-block{background:#fff; border-radius:18px; padding:28px 32px; box-shadow:var(--shadow); margin-bottom:24px;}
+.perf-block-hdr{font-size:16px; font-weight:800; color:var(--brand-dark); margin-bottom:4px;}
+.perf-block-sub{font-size:12.5px; color:var(--text3); margin-bottom:18px;}
+.perf-row{border-radius:12px; margin-bottom:10px; overflow:hidden; border:1.5px solid var(--border);}
+.perf-row-header{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--gray-bg);}
+.perf-row-left{display:flex; align-items:center; gap:10px;}
+.perf-qnum{font-weight:700; color:var(--text); font-size:13.5px; min-width:28px;}
+.perf-topic{font-size:11.5px; color:var(--text3); background:#fff; border:1px solid var(--border); padding:4px 10px; border-radius:6px;}
+.perf-status{font-size:12px; font-weight:700; padding:5px 14px; border-radius:20px; white-space:nowrap;}
+.perf-status.correct{background:var(--green-bg); color:var(--green);}
+.perf-status.wrong{background:var(--red-bg); color:var(--red);}
+.perf-status.skipped{background:#fff; color:var(--text3); border:1px solid var(--border);}
+.perf-detail{padding:14px 16px; font-size:13.5px; line-height:1.6; border-top:1px solid var(--border);}
+.perf-your-answer{color:var(--red); font-weight:600; margin-bottom:4px;}
+.perf-correct-answer{color:var(--green); font-weight:600; margin-bottom:8px;}
+.perf-explanation{color:var(--text2);}
+.perf-explanation strong{color:var(--text); font-weight:700;}
+.perf-skipped-note{color:var(--text3); font-style:italic;}
+
+/* download / action buttons */
+.result-actions{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;}
+.btn-download{flex:1; min-width:160px; background:#fff; border:1.5px solid var(--border); color:var(--text2); font-weight:700; padding:16px; border-radius:14px; cursor:pointer; font-size:14px;}
+.btn-download:hover{background:var(--gray-bg);}
+
+@media(max-width:860px){
+  .exam-wrap{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+  .stat-grid4{grid-template-columns:repeat(2,1fr);}
+  .qcard{padding:24px 20px;}
+  .result-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="screen-login" class="screen active">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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AADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAev8f0kGrFNgyo2kAAAAASUVORK5CYII=" style="height:44px;width:auto;display:block;">
+      </div>
+    </div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-title">Amino Acids</div>
+    <div class="login-badge">CSIR NET · Mock Test Series</div>
+    <div class="login-sub">Enter your details to begin the test</div>
+    <div class="login-field">
+      <label>Full Name</label>
+      <input type="text" id="login-name" placeholder="Enter your full name" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="you@example.com" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Test Code</label>
+      <input type="text" id="login-code" placeholder="Enter your test code" oninput="validateLogin()" autocomplete="off">
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()" disabled>Start Test</button>
+    <div class="login-meta">One submission per code · Spaceman Academy for Life Sciences</div>
+  </div>
+</div>
+
+<!-- ═══════════ EXAM SCREEN ═══════════ -->
+<div id="screen-exam" class="screen">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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AADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAev8f0kGrFNgyo2kAAAAASUVORK5CYII=" style="height:44px;width:auto;display:block;">
+      </div>
+      <span class="topbar-sep">|</span>
+      <span class="topbar-testname" id="tb-testname"></span>
+    </div>
+    <div class="topbar-right">
+      <span class="vio-pill" id="vio-pill" style="display:none;">⚠ <span id="vio-count">0</span> flagged</span>
+      <div class="timer-pill" id="timer-pill">⏱ <span id="timer-val">--:--</span></div>
+      <button class="btn-submit-top" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+
+  <div class="exam-wrap">
+    <div>
+      <div class="stabs" id="stabs"></div>
+      <div class="qcard">
+        <div class="qcard-top">
+          <div class="qcard-top-left">
+            <span class="topic-tag" id="q-topic"></span>
+            <span class="qnum" id="q-num"></span>
+          </div>
+          <div class="marks-badge"><span class="marks-pos" id="marks-pos"></span> / <span class="marks-neg" id="marks-neg"></span></div>
+        </div>
+        <div class="qtext" id="q-text"></div>
+        <div id="q-opts"></div>
+        <div class="qcard-actions">
+          <div class="actions-left">
+            <button class="btn-mark" id="btn-mark" onclick="toggleMark()">★ Mark for Review</button>
+            <button class="btn-clear" onclick="clearResponse()">✕ Clear Response</button>
+          </div>
+          <div class="actions-right">
+            <button class="btn-prev" id="btn-prev" onclick="goPrev()">← Previous</button>
+            <button class="btn-next" id="btn-next" onclick="goNext()">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sb-title" id="palette-title">Question Palette</div>
+      <div class="sb-legend">
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:#fff;border:1.5px solid var(--border);"></div>Not visited</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--red);"></div>Not answered</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--green);"></div>Answered</div>
+        <div class="sb-legend-item"><div class="sb-swatch" style="background:var(--amber);"></div>Marked</div>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <button class="btn-submit-side" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RESULT SCREEN ═══════════ -->
+<div id="screen-result" class="screen">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <img src="data:image/png;base64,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AADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAegIHAAAAkJ7AAQAAAKQncAAAAADpCRwAAABAev8f0kGrFNgyo2kAAAAASUVORK5CYII=" style="height:44px;width:auto;display:block;">
+      </div>
+    </div>
+  </div>
+
+  <div class="result-wrap">
+    <div class="score-card">
+      <div class="score-eyebrow">Test Complete · Amino Acids</div>
+      <div class="score-big-row">
+        <span class="score-big" id="res-score"></span>
+        <span class="score-max" id="res-max"></span>
+      </div>
+      <div class="score-msg" id="res-quickmsg"></div>
+    </div>
+
+    <div class="stat-grid4">
+      <div class="stat4"><div class="stat4-val" style="color:var(--green)" id="res-correct"></div><div class="stat4-lbl">Correct</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--red)" id="res-incorrect"></div><div class="stat4-lbl">Incorrect</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--text3)" id="res-skipped"></div><div class="stat4-lbl">Skipped</div></div>
+      <div class="stat4"><div class="stat4-val" style="color:var(--brand)" id="res-time"></div><div class="stat4-lbl">Time Taken</div></div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-badge" id="tier-badge"></div>
+      <div class="tier-msg" id="tier-msg"></div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-block-hdr">Topic-wise Performance</div>
+      <div id="topic-bars"></div>
+    </div>
+
+    <div class="perf-block">
+      <div class="perf-block-hdr">Question Review</div>
+      <div class="perf-block-sub">Your answer · Correct answer · Explanation — question text not shown to protect integrity.</div>
+      <div id="perf-list"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-download" onclick="downloadReport()" style="flex:1;">⬇ Download Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ WARNING OVERLAY ═══════════ -->
+<div id="warning-overlay">
+  <div class="warning-box">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-title">Activity Flagged</div>
+    <div class="warning-body" id="warning-text"></div>
+    <button class="warning-btn" onclick="closeWarning()">Continue Test</button>
+  </div>
+</div>
+
+<!-- ═══════════ ALERT MODAL ═══════════ -->
+<div id="alert-overlay">
+  <div class="alert-box">
+    <p id="alert-msg"></p>
+    <button class="alert-btn" onclick="closeAlert()">OK</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ⚙️  TEST CONFIGURATION
+// ═══════════════════════════════════════════════════════════
+const VALID_CODES = [
+  "AA1u8jzPd",    // Student 01
+  "AA2e0IgxL",    // Student 02
+  "AA3d6Gncf",    // Student 03
+  "AA4BAepfJ",    // Student 04
+  "AA5Bd0Kh8",    // Student 05
+  "AA6oOOL8d",    // Student 06
+  "AA7KLzdoc",    // Student 07
+  "AA8J2isAj",    // Student 08
+  "AA9IhKtJ0",    // Student 09
+  "AA10RlgLKO",    // Student 10
+  "AA11mxgJTe",    // Student 11
+  "AA12KdNnFR",    // Student 12
+  "AA13IBXuDL",    // Student 13
+  "AA147DxtpY",    // Student 14
+  "AA15lSXpfK",    // Student 15
+  "AA16tHF4vU",    // Student 16
+  "AA17CsMehG",    // Student 17
+  "AA18AkWvj7",    // Student 18
+  "AA19FAc9Qe",    // Student 19
+  "AA20WJKY40",    // Student 20
+  "AA21uvSwMF",    // Student 21
+  "AA22LZDe1f",    // Student 22
+  "AA238rESQe",    // Student 23
+  "AA24dUStPK",    // Student 24
+  "AA25R0CsTy",    // Student 25
+  "AA264Qwb8D",    // Student 26
+  "AA27wkNhFd",    // Student 27
+  "AA28nXsiVp",    // Student 28
+  "AA29zz63Ff",    // Student 29
+  "AA30kCzJr4",    // Student 30
+  "AA31i0B3Jr",    // Student 31
+  "AA32TAwR4y",    // Student 32
+  "AA339ojflj",    // Student 33
+  "AA34oQoaF1",    // Student 34
+  "AA35Llqsaj",    // Student 35
+  "AA36AIxNKu",    // Student 36
+  "AA378iS2G8",    // Student 37
+  "AA38NPRVdD",    // Student 38
+  "AA3953X83R",    // Student 39
+  "AA40ZJzzzz",    // Student 40
+  "AA41gEOzdm",    // Student 41
+  "AA42enCkhv",    // Student 42
+  "AA43MdgaKj",    // Student 43
+  "AA44Ig8xNb",    // Student 44
+  "AA45e3nNyj",    // Student 45
+  "AA46Oq9wMx",    // Student 46
+  "AA47Ehh2FD",    // Student 47
+  "AA48EEtfjg",    // Student 48
+  "AA49VvVqE1",    // Student 49
+  "AA50SkHbn8",    // Student 50
+];
+
+const TEST_NAME    = "Amino Acids — CSIR NET Mock";
+// ⚙️ PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+const WEB_APP_URL  = "https://script.google.com/macros/s/AKfycbyxTvQIADVRWdY52HFTDumaeQ2kYnK4-Ki73Rh7JtW7LwidriRWvTf5F505qUmPsR4R/exec";
+const TEST_EXPIRY_MS = 9999999999999;
+const ADMIN_CODE   = "SPACEMAN2026";
+const TIME_PER_PARTB_Q = 1;
+const TIME_PER_PARTC_Q = 1.2;
+
+// ═══════════════════════════════════════════════════════════
+// QUESTION BANK — Amino Acids (CSIR NET Level)
+// Part B: +2 / -0.5  |  Part C: +4 / -1
+// ═══════════════════════════════════════════════════════════
+const SECTIONS = [
+  {
+    name:"Part B", qmark:2, neg:0.5,
+    qs:[
+      {
+        topic:"Amino Acid Structure",
+        t:"Which of the following CORRECTLY describes the core structure of a standard α-amino acid?",
+        o:["A central β-carbon bearing an amino group, carboxyl group, hydrogen, and R-group","A central α-carbon bearing an amino group, carboxyl group, hydrogen, and R-group","A central α-carbon bearing two amino groups, a carboxyl group, and an R-group","A central carbon bearing only an amino group and a carboxyl group"],
+        a:1,
+        explanation:"Every standard amino acid has a central α-carbon bonded to four groups — amino (-NH3+), carboxyl (-COO-), hydrogen, and a unique R-group. The α-carbon is the defining feature of all 20 standard amino acids. The β-carbon is the first carbon of the side chain, not the backbone carbon. There is only ONE amino group on the α-carbon in standard amino acids."
+      },
+      {
+        topic:"Amino Acid Chirality",
+        t:"Which amino acid is achiral and optically inactive?",
+        o:["Alanine","Glycine","Proline","Valine"],
+        a:1,
+        explanation:"Glycine's R-group is simply a second hydrogen atom — its α-carbon is bonded to -NH3+, -COO-, -H, and -H. Two identical groups means no chiral center, so glycine is achiral and optically inactive. Alanine, proline, and valine all have four different groups on their α-carbon, making them chiral and optically active."
+      },
+      {
+        topic:"Peptide Bond Formation",
+        t:"The bond that joins two amino acids in a peptide is formed by:",
+        o:["Condensation between the amino group of one and the carboxyl group of another, releasing H2O","Hydrolysis of the carboxyl group releasing NH3","A hydrogen bond between adjacent R-groups","Phosphodiester bond formation releasing PPi"],
+        a:0,
+        explanation:"A peptide bond forms by condensation (dehydration) — the amino group of one amino acid reacts with the carboxyl group of another, releasing one H2O molecule, forming a covalent C-N bond. Hydrolysis is the reverse reaction that breaks peptide bonds. Hydrogen bonds are non-covalent and involved in secondary structure, not chain formation. Phosphodiester bonds are a nucleic acid feature."
+      },
+      {
+        topic:"Translation Initiation",
+        t:"Which of the following amino acids is the initiator in prokaryotic translation?",
+        o:["Methionine (Met)","N-Formylmethionine (fMet)","Valine (Val)","Glycine (Gly)"],
+        a:1,
+        explanation:"In prokaryotes (and mitochondria/chloroplasts), translation always begins with N-Formylmethionine (fMet). Methionyl-tRNA formyltransferase adds a formyl group using N10-formyltetrahydrofolate as donor. Regular Methionine is the initiator in EUKARYOTIC cytoplasmic translation only — in prokaryotes it must be formylated first."
+      },
+      {
+        topic:"Genetic Code Expansion",
+        t:"Selenocysteine is coded by which codon?",
+        o:["UAA","UAG","UGA","UGG"],
+        a:2,
+        explanation:"Selenocysteine is coded by UGA, normally the opal stop codon. A SECIS element in the 3' UTR of selenoprotein mRNAs recruits a special elongation factor and tRNA^Sec to read UGA as selenocysteine instead of stop — called recoding. UAA is the ochre stop codon with no amino acid assignment; UAG codes for pyrrolysine (recoded); UGG codes for Tryptophan."
+      },
+      {
+        topic:"Proline Properties",
+        t:"Which amino acid acts as a helix breaker and is also called an imino acid?",
+        o:["Glycine","Leucine","Proline","Isoleucine"],
+        a:2,
+        explanation:"Proline's side chain loops back and bonds to the backbone nitrogen, forming a pyrrolidine ring. This constrains the backbone dihedral angle, removes the NH hydrogen needed for α-helix H-bonding, and introduces a rigid kink — making proline a classic helix breaker. Because the nitrogen has no free H (secondary amine), it's called an imino acid. Glycine is found in turns but not a helix breaker; Leucine and Isoleucine promote helix formation."
+      },
+      {
+        topic:"UV Absorbance",
+        t:"The UV absorbance of proteins at 280 nm is primarily due to which amino acid?",
+        o:["Tyrosine","Phenylalanine","Tryptophan","Histidine"],
+        a:2,
+        explanation:"Protein UV absorbance at 280 nm is primarily due to Tryptophan, which has the highest molar extinction coefficient among aromatic amino acids (order: W > Y > F) due to its indole ring system. This is why A280 is used to estimate protein concentration. Tyrosine contributes second; Phenylalanine has the lowest coefficient; Histidine doesn't significantly absorb at 280 nm."
+      },
+      {
+        topic:"Amino Acid Metabolism",
+        t:"Which of the following pairs are the ONLY purely ketogenic amino acids?",
+        o:["Leucine and Isoleucine","Leucine and Lysine","Lysine and Phenylalanine","Isoleucine and Tyrosine"],
+        a:1,
+        explanation:"Among the 20 standard amino acids, only Leucine and Lysine are purely ketogenic — their carbon skeletons are degraded exclusively to Acetyl-CoA and/or Acetoacetyl-CoA, which cannot be used for glucose synthesis. Isoleucine, Phenylalanine, and Tyrosine are all in the 'both glucogenic and ketogenic' category, not purely ketogenic."
+      },
+      {
+        topic:"Sickle Cell Anemia",
+        t:"In sickle cell anemia, which amino acid substitution occurs in hemoglobin?",
+        o:["Valine replaced by Glutamate","Glutamate replaced by Valine","Lysine replaced by Glutamate","Glycine replaced by Valine"],
+        a:1,
+        explanation:"In sickle cell anemia, a point mutation in the β-globin gene replaces Glutamate (negatively charged, hydrophilic) with Valine (nonpolar, hydrophobic) at position 6 of the β-globin chain. This changes hemoglobin's surface properties, causing polymerization under low oxygen and sickle-shaped RBCs. Getting the direction reversed (Valine→Glutamate) is the most common mistake."
+      },
+      {
+        topic:"One-Carbon Metabolism",
+        t:"Which of the following is the formyl group donor during fMet formation?",
+        o:["Tetrahydrofolate (THF)","S-adenosylmethionine (SAM)","N10-formyltetrahydrofolate","NAD+"],
+        a:2,
+        explanation:"Methionyl-tRNA formyltransferase transfers a formyl group to methionine on the initiator tRNA, using N10-formyltetrahydrofolate as the specific formyl donor. THF alone (unloaded) carries no formyl group. SAM is the universal METHYL group donor, not formyl. NAD+ is an electron carrier with no role in one-carbon transfer."
+      },
+      {
+        topic:"Catecholamine Synthesis",
+        t:"The amino acid pathway Tyrosine → L-DOPA → Dopamine → Norepinephrine → Epinephrine represents the synthesis of:",
+        o:["Thyroid hormones","Catecholamine neurotransmitters","Inhibitory neurotransmitters","Melanin pigments"],
+        a:1,
+        explanation:"Dopamine, Norepinephrine, and Epinephrine are collectively called catecholamines — they share a catechol ring and amine group, functioning as neurotransmitters and hormones. Tyrosine is the starting point of catecholamine biosynthesis. Thyroid hormones use a different iodination pathway; these catecholamines are excitatory, not inhibitory; melanin uses a different branch of the tyrosine pathway."
+      },
+      {
+        topic:"Side Chain Chemistry",
+        t:"Which amino acid has a side chain with an imidazole ring?",
+        o:["Arginine","Proline","Tryptophan","Histidine"],
+        a:3,
+        explanation:"Histidine's side chain contains an imidazole ring — a 5-membered aromatic ring with two nitrogen atoms, pKa ~6, making it a key residue in enzyme active sites and the precursor of histamine. Arginine has a guanidinium group; Proline has a pyrrolidine ring; Tryptophan has an indole ring — all distinct nitrogen-containing structures students often confuse with imidazole."
+      },
+      {
+        topic:"Protein Degradation",
+        t:"Ubiquitination of Lys48 in a protein most likely leads to:",
+        o:["Signalling activation","T-lymphocyte control","Proteasomal degradation","Cell membrane anchoring"],
+        a:2,
+        explanation:"Lys48-linked ubiquitin chains are the canonical signal for proteasomal degradation — recognized by the 26S proteasome and destroyed. Lys63-linked chains are involved in signalling (DNA damage response, NF-κB). Lys33 chains relate to T-cell control. Membrane anchoring is done by lipid modifications, not ubiquitination."
+      },
+      {
+        topic:"Essential Amino Acids",
+        t:"Which of the following is a conditionally essential amino acid?",
+        o:["Leucine","Lysine","Glutamine","Glycine"],
+        a:2,
+        explanation:"Conditionally essential amino acids can normally be synthesized by the body but become insufficient under special conditions like infancy, intense exercise, or illness. Glutamine is conditionally essential — the most abundant amino acid in blood and muscle, consumed rapidly during stress. Leucine and Lysine are fully essential; Glycine is fully non-essential."
+      },
+      {
+        topic:"Antioxidant Biochemistry",
+        t:"The antioxidant glutathione is synthesized from which three amino acids?",
+        o:["Glycine, Alanine, and Cysteine","Cysteine, Glutamate, and Glycine","Serine, Methionine, and Glycine","Glutamine, Cysteine, and Alanine"],
+        a:1,
+        explanation:"Glutathione (GSH) is a tripeptide — γ-Glutamate-Cysteine-Glycine — the cell's major antioxidant. Cysteine provides the reactive -SH group that neutralizes reactive oxygen species. A common trap is confusing Glutamate (used) with Glutamine (not used) — these are different amino acids."
+      },
+      {
+        topic:"Heme Synthesis",
+        t:"Which amino acid is a precursor for heme synthesis?",
+        o:["Alanine","Valine","Glycine","Serine"],
+        a:2,
+        explanation:"Glycine is a direct precursor for heme synthesis. The first step condenses Glycine and Succinyl-CoA via ALA synthase to form δ-aminolevulinic acid (ALA) — the committed step. Glycine has multiple critical roles: collagen structure (every third position) and heme biosynthesis. Alanine, Valine, and Serine have other distinct metabolic roles unrelated to heme."
+      },
+      {
+        topic:"Post-Translational Modifications",
+        t:"Phosphorylation as a post-translational modification primarily occurs on which amino acids?",
+        o:["K, R, H","S, T, Y and H, D","N, S, T, Y, W","G, K, S, C, T"],
+        a:1,
+        explanation:"Phosphorylation adds a phosphate group to the hydroxyl groups of Serine, Threonine, and Tyrosine — the three classic phosphorylation sites. Less commonly, it occurs on Histidine and Aspartate in bacterial two-component signalling systems. K, R, H are methylation targets; N, S, T, Y, W are glycosylation targets; G, K, S, C, T are acylation targets — all classic CSIR NET traps."
+      },
+      {
+        topic:"Genetic Code Expansion",
+        t:"Pyrrolysine is coded by which codon and is found predominantly in which organisms?",
+        o:["UGA; all three domains of life","UAG; some methanogenic archaea","UAA; bacteria only","UGG; eukaryotes only"],
+        a:1,
+        explanation:"Pyrrolysine, the 22nd genetically encoded amino acid, is coded by UAG (normally the amber stop codon). It's found predominantly in some methanogenic archaea, appearing in methylamine methyltransferases active sites — an example of stop codon reassignment. UGA codes for Selenocysteine, not Pyrrolysine. UAA has no standard amino acid assignment. Pyrrolysine is not found in eukaryotes."
+      },
+      {
+        topic:"Amino Acid Metabolism",
+        t:"Which of the following amino acids enters central metabolism as Acetoacetyl-CoA?",
+        o:["Alanine","Valine","Lysine","Glutamate"],
+        a:2,
+        explanation:"Lysine is one of only two purely ketogenic amino acids. Its carbon skeleton degrades to Acetoacetyl-CoA, a ketogenic precursor for ketone bodies — Lysine cannot enter gluconeogenesis. Alanine enters as Pyruvate, Valine as Succinyl-CoA, and Glutamate as α-Ketoglutarate — all glucogenic entry points."
+      },
+      {
+        topic:"Nitric Oxide Synthesis",
+        t:"Arginine is the direct precursor of which biological messenger?",
+        o:["Dopamine","GABA","Nitric oxide","Histamine"],
+        a:2,
+        explanation:"Arginine is the direct substrate for nitric oxide synthase (NOS), which converts Arginine to Nitric Oxide and Citrulline. NO is a gaseous biological messenger involved in vasodilation, immune response, and neurotransmission. Dopamine derives from Tyrosine, GABA from Glutamate, and Histamine from Histidine — none involve Arginine."
+      },
+      {
+        topic:"Stereochemistry",
+        t:"Which of the following correctly describes the D/L classification system for amino acids?",
+        o:["D and L refer to the direction of rotation of plane-polarized light","D and L refer to structural configuration relative to glyceraldehyde as reference","L-amino acids rotate light to the right (dextrorotatory)","D-amino acids are the natural form found in all proteins"],
+        a:1,
+        explanation:"The D/L system (Emil Fischer, 1891) is a configurational system assigning D or L based on the 3D arrangement of groups around the chiral carbon relative to glyceraldehyde — completely separate from optical rotation. The d/l (or +/-) system describes direction of light rotation instead. L-amino acids do not necessarily rotate light to the right; only L-amino acids are incorporated into proteins, not D-amino acids."
+      },
+      {
+        topic:"Side Chain Chemistry",
+        t:"Which amino acid has a side chain with a guanidinium group?",
+        o:["Lysine","Histidine","Arginine","Asparagine"],
+        a:2,
+        explanation:"Arginine has a guanidinium group in its side chain — a flat, three-nitrogen structure positively charged at physiological pH (pKa ~12.5), the strongest basic group among all amino acid side chains. Lysine has a simple ε-amino group; Histidine has an imidazole ring; Asparagine has a carboxamide group — all structurally different from guanidinium."
+      },
+      {
+        topic:"Amino Acid Metabolism",
+        t:"Which of the following amino acids is BOTH glucogenic AND ketogenic?",
+        o:["Leucine","Lysine","Alanine","Phenylalanine"],
+        a:3,
+        explanation:"Phenylalanine is in the 'both' category — its degradation produces Fumarate (glucogenic) and Acetoacetyl-CoA (ketogenic). The five amino acids in this category are Isoleucine, Phenylalanine, Tyrosine, Tryptophan, and Threonine. Leucine and Lysine are purely ketogenic; Alanine is purely glucogenic, entering as Pyruvate."
+      },
+      {
+        topic:"Collagen Structure",
+        t:"In collagen, which amino acid occupies every third position in the repeating sequence?",
+        o:["Proline","Hydroxyproline","Glycine","Alanine"],
+        a:2,
+        explanation:"Collagen has a repeating tripeptide sequence Gly-X-Y, where X is often Proline and Y is often Hydroxyproline. Glycine must occupy every third position because the tightly wound collagen triple helix only accommodates the smallest amino acid (just H as R-group) without steric clash. Proline occupies X frequently but not every third position; Hydroxyproline occupies Y."
+      },
+      {
+        topic:"Post-Translational Modifications",
+        t:"Citrullination (deimination) as a post-translational modification occurs specifically on which amino acid?",
+        o:["Lysine","Arginine","Serine","Histidine"],
+        a:1,
+        explanation:"Citrullination, catalyzed by peptidylarginine deiminase (PAD), converts Arginine to Citrulline by replacing the guanidinium -NH2 with -OH (=O). Citrulline is non-standard and not genetically encoded. Citrullination is clinically relevant in rheumatoid arthritis (anti-citrullinated protein antibodies). Lysine, Serine, and Histidine undergo other PTMs but not citrullination, which is exclusively an Arginine modification."
+      }
+    ]
+  },
+  {
+    name:"Part C", qmark:4, neg:1,
+    qs:[
+      {
+        topic:"Amino Acid Chirality",
+        t:"Consider the following statements about amino acid chirality:\n\ni. All 20 standard amino acids are chiral because their α-carbon is attached to 4 different groups\nii. Only L-amino acids are incorporated into proteins during ribosomal translation\niii. D-amino acids are found in some bacterial cell wall peptides and antibiotics\niv. The L and D designation refers to the direction in which the amino acid rotates plane-polarized light",
+        o:["i, ii and iii only","ii and iii only","i, iii and iv only","All four"],
+        a:1,
+        explanation:"Only ii and iii are correct. Ribosomes and aminoacyl-tRNA synthetases are stereospecific, charging tRNAs only with L-amino acids — only L-amino acids enter the ribosome and are incorporated into proteins. D-amino acids appear in bacterial peptidoglycan and antibiotic peptides, synthesized by racemases and incorporated by non-ribosomal peptide synthetases. Statement i is WRONG because Glycine is achiral (its α-carbon bears two identical hydrogens), so not ALL 20 are chiral. Statement iv is WRONG: L/D refers to structural configuration relative to glyceraldehyde, NOT optical rotation, which is described by the separate d/l (+/-) system."
+      },
+      {
+        topic:"Amino Acid Properties",
+        t:"The following statements describe properties of specific amino acids:\n\ni. Isoleucine is a structural isomer of Leucine — its β-carbon is also a chiral center\nii. Methionine acts as a methyl donor in biological reactions\niii. Cysteine contains a sulfhydryl group (–SH) and can form disulfide bonds\niv. Phenylalanine contains a hydroxyl-phenol ring, making it slightly polar",
+        o:["i, ii and iii only","All four","ii and iii only","i and iv only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Isoleucine and Leucine are structural isomers (same molecular formula); Isoleucine's β-carbon is a second chiral center, allowing diastereomers. Methionine (as SAM) is the universal methyl donor for DNA, histone, and neurotransmitter methylation. Cysteine's -SH group forms disulfide bonds that stabilize protein structure. Statement iv is WRONG: Phenylalanine has a plain benzene ring with no hydroxyl group — purely hydrophobic. TYROSINE is the one with the hydroxy-phenol ring, giving it polarity."
+      },
+      {
+        topic:"Metabolic Entry Points",
+        t:"Match the amino acid with its correct metabolic entry point:\n\nP: Alanine → α-Ketoglutarate\nQ: Histidine → α-Ketoglutarate\nR: Asparagine → Oxaloacetate\nS: Valine → Acetyl-CoA",
+        o:["P and S only","Q and R only","P, Q and R only","All four"],
+        a:1,
+        explanation:"Q and R only are correct. Histidine degrades through Urocanate → Formiminoglutamate → Glutamate → α-Ketoglutarate, grouped with R, E, Q, H, P. Asparagine is hydrolyzed to Aspartate then converted to Oxaloacetate by transamination. P is WRONG: Alanine enters as Pyruvate, not α-Ketoglutarate. S is WRONG: Valine enters as Succinyl-CoA (purely glucogenic), not Acetyl-CoA — Acetyl-CoA entry points are Leucine, Isoleucine, and Tryptophan."
+      },
+      {
+        topic:"Translation Initiation",
+        t:"Assertion: N-Formylmethionine (fMet) is used as the initiator amino acid in prokaryotes, mitochondria, and chloroplasts, but not in the eukaryotic cytoplasmic ribosomes.\nReason: The enzyme methionyl-tRNA formyltransferase, using N10-formyltetrahydrofolate as the formyl donor, adds a formyl group to methionine — this marks the initiator tRNA and aids ribosome assembly at the start codon.\n\nWhich option is correct?",
+        o:["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true but R is false","A is false but R is true"],
+        a:0,
+        explanation:"Both assertion and reason are true, and R correctly explains A. Prokaryotes use fMet as the translation initiator; mitochondria and chloroplasts (of endosymbiotic prokaryotic origin) retain this requirement; eukaryotic cytoplasmic translation uses unmodified Methionine instead. The mechanism in R is accurate: methionyl-tRNA formyltransferase adds a formyl group using N10-formyl-THF, marking the initiator for recognition by initiation factors and ribosome assembly, later cleaved by deformylase."
+      },
+      {
+        topic:"Spectrophotometry",
+        t:"A researcher finds a protein with very high A280 and lower than expected A260. Conclusions:\n\ni. Protein is likely rich in Tryptophan and Tyrosine\nii. A280 is due to aromatic amino acids — Trp > Tyr > Phe in absorption strength\niii. High A280 always indicates high DNA contamination\niv. A260/A280 < 1 means protein-dominant sample with low nucleic acid contamination",
+        o:["i, ii and iv only","All four","ii and iii only","i and iii only"],
+        a:0,
+        explanation:"i, ii and iv are correct. High A280 means high aromatic amino acid content, primarily Tryptophan then Tyrosine. The UV absorption order at 280nm is W > Y > F. A260/A280 < 1 (typically ~0.57) confirms protein-dominant sample with low nucleic acid contamination; nucleic acid contamination raises the ratio above 1.8. Statement iii is WRONG: High A280 indicates HIGH PROTEIN content, not DNA — it's the opposite. DNA contamination raises A260, not A280."
+      },
+      {
+        topic:"Amino Acid Metabolism",
+        t:"Statements about glucogenic and ketogenic amino acids:\n\ni. Leucine and Lysine are the only purely ketogenic amino acids\nii. Alanine is ketogenic because it is converted to Acetyl-CoA\niii. Isoleucine, Phenylalanine, Tyrosine, Tryptophan, and Threonine are both glucogenic and ketogenic\niv. Acetyl-CoA and Acetoacetyl-CoA are the two entry points for ketogenic amino acid catabolism",
+        o:["i, iii and iv only","All four","i and ii only","ii and iii only"],
+        a:0,
+        explanation:"i, iii and iv are correct. Only Leucine and Lysine are purely ketogenic. Exactly five amino acids are both glucogenic and ketogenic: Isoleucine, Phenylalanine, Tyrosine, Tryptophan, Threonine (remember I, F, T, W, Y). Ketogenic carbon skeletons enter as Acetyl-CoA or Acetoacetyl-CoA only. Statement ii is WRONG: Alanine is purely GLUCOGENIC, entering as Pyruvate, not Acetyl-CoA — it's the basis of the glucose-alanine cycle."
+      },
+      {
+        topic:"Post-Translational Modifications",
+        t:"Post-translational modifications — which statements are correct?\n\ni. Ubiquitination at Lys48 → proteasomal degradation\nii. Ubiquitination at Lys63 → signalling\niii. SUMOylation and Ubiquitination both occur on Lysine\niv. Phosphorylation on S, T, Y, H, and D",
+        o:["i, ii, iii and iv — ALL correct","i and ii only","ii, iii and iv only","i, ii and iii only"],
+        a:0,
+        explanation:"All four are correct. Lys48-Gly76 polyubiquitin chains are the canonical proteasomal degradation signal. Lys63-Gly76 chains are non-degradative, involved in DNA damage response, NF-κB activation, and endosomal sorting. SUMOylation and Ubiquitination both attach small proteins via the ε-amino group of Lysine residues. Classical phosphorylation occurs on S, T, Y; bacterial two-component systems also phosphorylate Histidine and Aspartate."
+      },
+      {
+        topic:"Branched-Chain Amino Acids",
+        t:"All BCAAs (Val, Leu, Ile) are essential — evaluate the claim with these statements:\n\ni. Claim is correct — V, L, I are all essential amino acids\nii. Leucine is both essential and purely ketogenic\niii. Valine is both essential and glucogenic\niv. Isoleucine is essential and both glucogenic AND ketogenic",
+        o:["i, ii, iii and iv — ALL correct","i and ii only","ii, iii and iv only","i, iii and iv only"],
+        a:0,
+        explanation:"All four are correct. Valine, Leucine, and Isoleucine are all in the essential amino acid list (H, I, L, K, M, F, T, W, V), confirming the claim. Leucine is essential and purely ketogenic (Acetyl-CoA and Acetoacetyl-CoA, no glucose). Valine is essential and purely glucogenic (Succinyl-CoA). Isoleucine is essential and in the 'both' category (Succinyl-CoA and Acetyl-CoA). This tests individual BCAA metabolic fate knowledge."
+      },
+      {
+        topic:"Stereospecificity",
+        t:"Assertion: Enzymes of the body synthesize only L-amino acids, and ribosomes incorporate only L-amino acids into proteins.\nReason: Enzymes are stereospecific — they recognize the 3D shape of substrates like a lock and key, so they distinguish L from D forms and act only on L-amino acids.\n\nWhich option is correct?",
+        o:["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true but R is false","A is false but R is true"],
+        a:0,
+        explanation:"Both assertion and reason are true, and R correctly explains A. Biosynthetic enzymes and aminoacyl-tRNA synthetases are stereospecific, producing and charging only L-amino acids; ribosomes therefore incorporate only L-forms. R correctly explains the mechanism: chiral active sites fit only one enantiomer like a lock and key — L-amino acids fit, D-amino acids don't match the geometry, which is why protein homochirality (all L) depends on this stereospecificity."
+      },
+      {
+        topic:"Metabolic Entry Points",
+        t:"Student makes observations about carbon skeleton entry points — which are correct?\n\ni. Threonine (T) appears in TWO entry point categories — Pyruvate and Succinyl-CoA\nii. Aspartate (D) appears in TWO entry point categories — Fumarate and Oxaloacetate\niii. Tryptophan (W) enters only as Pyruvate → purely glucogenic\niv. Pyruvate and α-Ketoglutarate entry points are both glucogenic",
+        o:["i, ii and iv only","All four","i and iii only","ii and iv only"],
+        a:0,
+        explanation:"i, ii and iv are correct. Threonine has branched degradation, entering as Pyruvate and as Succinyl-CoA, placing it in the 'both' category. Aspartate enters as Fumarate (urea cycle) and Oxaloacetate (transamination), both TCA intermediates. Pyruvate and α-Ketoglutarate both feed gluconeogenesis. Statement iii is WRONG: Tryptophan is NOT purely glucogenic — it's BOTH glucogenic and ketogenic, producing Pyruvate, Acetyl-CoA, AND Acetoacetyl-CoA from its complex degradation pathway."
+      },
+      {
+        topic:"Selenocysteine",
+        t:"Statements about Selenocysteine — which are correct?\n\ni. Coded by UGA — normally a stop codon\nii. Contains selenol group (–SeH) replacing –SH of cysteine\niii. Synthesized by direct modification of Serine on a special tRNA\niv. Found only in eukaryotes",
+        o:["i, ii and iii only","All four","i and iv only","ii and iii only"],
+        a:0,
+        explanation:"i, ii and iii are correct. UGA is reassigned via the SECIS element to code Selenocysteine. Selenocysteine has a selenol (-SeH) group replacing -SH of Cysteine (or -OH of Serine), giving it lower pKa and higher reactivity than Cysteine. It is uniquely synthesized by first charging Serine onto tRNA^Sec, then chemically converting it to Selenocysteine on the tRNA using selenophosphate. Statement iv is WRONG: Selenocysteine is found in ALL THREE domains of life — Prokaryotes, Eukaryotes, AND Archaea — not restricted to eukaryotes."
+      },
+      {
+        topic:"Acidic Amino Acids",
+        t:"Comparing Aspartate (D) and Glutamate (E) — which are correct?\n\ni. Both are negatively charged (acidic) amino acids at physiological pH\nii. Aspartate has a β-carboxylic group; Glutamate has a γ-carboxylic acid group\niii. Glutamate is excitatory NT; Aspartate is a weak excitatory NT\niv. Both Aspartate and Glutamate are purely glucogenic",
+        o:["i, ii, iii and iv — ALL correct","i and ii only","ii, iii and iv only","i, iii and iv only"],
+        a:0,
+        explanation:"All four are correct. Both D and E have side chain carboxyl groups deprotonated at physiological pH (pKa ~3.9-4.1), making them acidic. Aspartate's carboxyl is on the β-carbon; Glutamate's is on the γ-carbon — one extra -CH2- differentiates them. Glutamate is the primary excitatory CNS neurotransmitter; Aspartate is a weaker excitatory NT binding similar receptors. Both are purely glucogenic, entering as Fumarate/Oxaloacetate (D) and α-Ketoglutarate (E), neither producing ketogenic intermediates."
+      },
+      {
+        topic:"Amino Acid Chirality",
+        t:"Assertion: Glycine is the only standard amino acid that is achiral and optically inactive.\nReason: Glycine's R-group is a second hydrogen atom — its α-carbon is bonded to two identical groups (two hydrogens), making it symmetric and non-chiral.\n\nWhich option is correct?",
+        o:["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true but R is false","A is false but R is true"],
+        a:0,
+        explanation:"Both assertion and reason are true, and R correctly explains A. Among all 20 standard amino acids, only Glycine lacks a chiral center; the other 19 have four different groups on their α-carbon. R precisely explains this: the definition of a chiral center requires four different substituents, but Glycine's α-carbon has two identical hydrogens, making it superimposable on its mirror image — achiral and optically inactive."
+      },
+      {
+        topic:"Glycosylation",
+        t:"Statements about glycosylation as a PTM — which are correct?\n\ni. N-linked glycosylation occurs on Asparagine (N) residues\nii. O-linked glycosylation occurs on Serine (S) and Threonine (T) residues\niii. Glycosylation can also occur on Tyrosine (Y) and Tryptophan (W)\niv. Glycosylation adds phosphate groups to amino acid side chains",
+        o:["i, ii and iii only","All four","i and ii only","ii, iii and iv only"],
+        a:0,
+        explanation:"i, ii and iii are correct. N-linked glycosylation adds sugar chains to the nitrogen of the amide group of Asparagine, at the consensus sequence Asn-X-Ser/Thr, occurring in the ER. O-linked glycosylation attaches sugars to the oxygen of hydroxyl groups on Serine and Threonine, common in mucins. Less commonly, glycosylation occurs on Tyrosine and Tryptophan (C-mannosylation). Statement iv is WRONG: Glycosylation adds SUGAR groups, not phosphate — phosphate addition is phosphorylation, a completely different modification."
+      },
+      {
+        topic:"Aromatic Amino Acids",
+        t:"Student claims 'All aromatic amino acids are hydrophobic' — evaluate:\n\ni. Phenylalanine (F) is purely hydrophobic — plain benzene ring, no polar substituents\nii. Tryptophan (W) is hydrophobic overall despite indole ring nitrogen\niii. Tyrosine (Y) has –OH on its ring, making it polar — claim not entirely accurate\niv. Hydrophobicity order: W > Y > F",
+        o:["i, ii and iii only","All four","ii and iii only","i and iv only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Phenylalanine has a plain benzene ring with no polar substituents — purely hydrophobic, the most hydrophobic aromatic amino acid. Tryptophan's indole ring nitrogen can participate in H-bonding, but the overall molecule is still classified as hydrophobic. Tyrosine has a hydroxyl group on its phenol ring, making it polar — breaking the 'all aromatics are hydrophobic' claim. Statement iv is WRONG: the correct hydrophobicity order is Y > W > F, not W > Y > F (which is actually the UV absorption order — a deliberate swap)."
+      },
+      {
+        topic:"Amino Acid Catabolism",
+        t:"Metabolic fate of amino acids — which are correct?\n\ni. Deamination releases NH3 → enters urea cycle\nii. Carbon skeleton → glucose, ATP, or fatty acids\niii. Amino acids can act as both H-donors and H-acceptors\niv. All amino acids are exclusively converted to glucose",
+        o:["i, ii and iii only","All four","i and iv only","ii and iii only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Deamination removes the amino group as toxic NH3, which enters the urea cycle for detoxification and excretion as urea. After deamination, the carbon skeleton can be used for glucose synthesis, ATP production, or fatty acid synthesis. Amino acids are amphoteric, acting as both H-donors and H-acceptors, fundamental to buffer chemistry. Statement iv is WRONG: NOT all amino acids form glucose — Leucine and Lysine are purely ketogenic and cannot form glucose at all."
+      },
+      {
+        topic:"Essential Amino Acids",
+        t:"Assertion: Histidine is listed among the essential amino acids even though it can be synthesized by the human body in small amounts.\nReason: Histidine is considered essential because its synthesis rate is insufficient to meet the body's needs, especially in infants and during rapid growth — so dietary intake is required.\n\nWhich option is correct?",
+        o:["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true but R is false","A is false but R is true"],
+        a:0,
+        explanation:"Both assertion and reason are true, and R correctly explains A. Histidine occupies a special position — classified as essential (H, I, L, K, M, F, T, W, V) despite humans being able to synthesize small amounts. R correctly explains why: endogenous synthesis is insufficient, particularly in infants (rapid growth, high protein demand), during illness, and stress conditions, making dietary histidine necessary to meet full requirements."
+      },
+      {
+        topic:"Modified Amino Acids",
+        t:"Statements about non-standard or modified amino acids — which are correct?\n\ni. Hydroxyproline found in collagen — formed by post-translational modification of Proline\nii. Ornithine used in urea cycle — not incorporated into proteins\niii. Pyrrolysine formed by condensation of two Lysine units with loss of ammonia and water\niv. N-formylmethionine used as initiator in eukaryotic cytoplasmic translation",
+        o:["i, ii and iii only","All four","ii and iii only","i and iv only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Hydroxyproline is found in collagen, formed by post-translational hydroxylation of Proline residues by prolyl hydroxylase (requiring Vitamin C); this is why Vitamin C deficiency causes scurvy. Ornithine is a non-protein amino acid, a key urea cycle intermediate carrying the carbamoyl group, never incorporated into proteins. Pyrrolysine forms from two Lysine molecules condensing with loss of NH3 and H2O. Statement iv is WRONG: fMet is used in PROKARYOTES, mitochondria, and chloroplasts — NOT eukaryotic cytoplasmic translation, which uses regular Methionine."
+      },
+      {
+        topic:"Amino Acid Ionization",
+        t:"Four amino acid solutions at pH 7 — Lys (1), Asp (2), Arg (3), His (4):\n\ni. Solutions 1, 3, and 4 carry net positive charge (basic amino acids)\nii. Solution 2 carries net negative charge (acidic)\niii. All four have both –NH3+ and –COO- on α-carbon at pH 7 (zwitterion)\niv. Arginine has strongest positive charge due to guanidinium group (pKa ~12.5)",
+        o:["i, ii, iii and iv — ALL correct","i and ii only","ii, iii and iv only","i, iii and iv only"],
+        a:0,
+        explanation:"All four are correct. Lysine, Arginine, and Histidine are the three basic amino acids, all carrying positive charges at physiological pH (K pKa ~10.5, R pKa ~12.5, H pKa ~6, partially protonated at pH 7). Aspartate's side chain carboxyl (pKa ~3.9) is fully deprotonated at pH 7, giving net negative charge. At physiological pH, ALL amino acids exist as zwitterions — the backbone α-amino is protonated and α-carboxyl is deprotonated, regardless of side chain. Arginine's guanidinium group has the highest pKa among side chains, remaining protonated even at very high pH, making it the most strongly basic."
+      },
+      {
+        topic:"Tyrosine Biosynthesis",
+        t:"Statements about Tyrosine's biosynthetic roles — which are correct?\n\ni. Tyrosine → L-DOPA → Dopamine → Norepinephrine → Epinephrine\nii. Tyrosine is precursor for thyroid hormones T3 and T4\niii. Tyrosine is precursor for melanin\niv. Tyrosine is purely ketogenic because it produces Acetoacetyl-CoA",
+        o:["i, ii and iii only","All four","i and iv only","ii and iii only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Tyrosine hydroxylase converts Tyrosine to L-DOPA (rate-limiting step), then to Dopamine, Norepinephrine, and Epinephrine — the complete catecholamine pathway. Thyroid hormones T3 and T4 are synthesized from Tyrosine residues in thyroglobulin via iodination by thyroid peroxidase. Melanin is synthesized from Tyrosine via DOPA then dopaquinone, catalyzed by tyrosinase. Statement iv is WRONG: Tyrosine is NOT purely ketogenic — it is BOTH glucogenic AND ketogenic, producing Fumarate (glucogenic) AND Acetoacetyl-CoA (ketogenic), part of the five 'both' amino acids: I, F, T, W, Y."
+      },
+      {
+        topic:"Post-Translational Modifications",
+        t:"PTM table data — student makes four claims:\n\ni. Lysine (K) can undergo methylation, acylation, SUMOylation, and ubiquitination — most heavily modified\nii. Phosphorylation can occur on H and D in addition to S, T, Y\niii. Citrullination converts Arginine to Citrulline — a non-protein amino acid\niv. Glycosylation and phosphorylation can both occur on Serine (S)",
+        o:["i, ii, iii and iv — ALL correct","i and iii only","ii, iii and iv only","i, ii and iii only"],
+        a:0,
+        explanation:"All four are correct. Lysine undergoes methylation, acylation (including acetylation), SUMOylation, and ubiquitination — the most heavily modified amino acid. Classical kinases phosphorylate S, T, Y; bacterial two-component systems also phosphorylate Histidine and Aspartate residues. Citrullination (PAD enzymes) converts Arginine's guanidinium group to Citrulline's ureido group; Citrulline is non-protein and not genetically encoded. Serine's -OH can accept phosphate (phosphorylation) OR sugars (O-linked glycosylation) — these two modifications compete for the same -OH group."
+      },
+      {
+        topic:"Essential vs Non-Essential",
+        t:"Essential, non-essential, conditionally essential amino acids — which are correct?\n\ni. Essential amino acids cannot be synthesized by human body — must come from diet\nii. Arginine is conditionally essential — required more during infancy, heavy exercise, disease\niii. Tyrosine is non-essential because it can be synthesized from Phenylalanine\niv. Glycine is an essential amino acid that must come entirely from diet",
+        o:["i, ii and iii only","All four","i and iv only","ii and iii only"],
+        a:0,
+        explanation:"i, ii and iii are correct. Essential amino acids cannot be synthesized in adequate amounts and must come from diet (the 9 essential: H, I, L, K, M, F, T, W, V). Arginine is conditionally essential — the body can synthesize it via the urea cycle, but the rate is insufficient during infancy, rapid growth, intense exercise, or recovery from injury. Tyrosine is non-essential because it's synthesized from Phenylalanine by phenylalanine hydroxylase — this is why PKU (PAH deficiency) causes both Phenylalanine accumulation and Tyrosine deficiency. Statement iv is WRONG: Glycine is NON-ESSENTIAL — the body synthesizes it from Serine and other precursors."
+      },
+      {
+        topic:"Ketogenic Amino Acids",
+        t:"Assertion: A protein rich in Leucine and Lysine residues would be classified as having predominantly ketogenic amino acid content.\nReason: Leucine and Lysine are the only two purely ketogenic amino acids — degraded exclusively to Acetyl-CoA and Acetoacetyl-CoA, which cannot be converted to glucose in animals.\n\nWhich option is correct?",
+        o:["Both A and R are true, and R correctly explains A","Both A and R are true, but R does not explain A","A is true but R is false","A is false but R is true"],
+        a:0,
+        explanation:"Both assertion and reason are true, and R correctly explains A. A protein with high Leucine and Lysine content, when degraded, would have its carbon skeletons enter predominantly as Acetyl-CoA and Acetoacetyl-CoA — the two ketogenic entry points — making the protein's amino acid content predominantly ketogenic. R correctly states the precise biochemical basis: L and K are the ONLY purely ketogenic amino acids, with carbon skeletons used for ketone body synthesis and lipid synthesis rather than gluconeogenesis."
+      },
+      {
+        topic:"Helix Disruption",
+        t:"A protein has many kinks, turns, short helices frequently interrupted. Which amino acids at high frequency would explain this?\n\ni. High Proline — helix breaker, introduces kinks\nii. High Glycine — found in turns; also in highly helical structures\niii. High Alanine — promotes α-helix formation\niv. Proline's pyrrolidine ring constrains backbone dihedral angle and disrupts helix H-bonding",
+        o:["i and iv only","i, ii and iv only","ii and iii only","All four"],
+        a:0,
+        explanation:"Only i and iv are correct. Proline is the classic helix breaker; high Proline frequency directly explains frequent helix interruptions and kinks, as its pyrrolidine ring fixes the backbone dihedral angle to values incompatible with α-helix geometry, removes the N-H hydrogen for helix H-bonding, and introduces steric clash. Statement ii is partially WRONG: Glycine is found in turns (correct) but is NOT a helix breaker despite the contradictory claim of also being in 'highly helical structures' — its flexibility helps fit tight turns but doesn't explain frequent helix interruptions. Statement iii is WRONG: Alanine PROMOTES α-helix formation, giving longer stable helices — the opposite of the observation described."
+      },
+      {
+        topic:"20 Standard Amino Acids",
+        t:"Complete statements about the 20 standard amino acids — select all correct:\n\ni. Methionine and Cysteine are the only two sulfur-containing amino acids\nii. Asparagine was the first amino acid to be discovered\niii. Isoleucine has two chiral centers — α-carbon and β-carbon — making diastereomers possible\niv. Proline is unique — its side chain forms a ring including the backbone nitrogen — called an imino acid",
+        o:["i, ii, iii and iv — ALL correct","i and iii only","ii, iii and iv only","i, ii and iii only"],
+        a:0,
+        explanation:"All four are correct. Among the 20 standard amino acids, only Methionine (thioether) and Cysteine (thiol) contain sulfur in their side chains — Selenocysteine contains selenium, not sulfur, and is the 21st amino acid, not standard. Asparagine was the first amino acid discovered, isolated from asparagus juice in 1806. Isoleucine has two chiral centers (α-carbon and β-carbon), allowing diastereomers — only L-Isoleucine is found in proteins, with L-alloisoleucine being its diastereomer. Proline's side chain cyclizes onto the backbone nitrogen, forming a pyrrolidine ring with no free hydrogen — a secondary amine, hence called an imino acid, explaining why it breaks helices and creates kinks."
+      }
+    ]
+  }
+];
+// ═══════════════════════════════════════════════════════════
+// DERIVED CONSTANTS
+// ═══════════════════════════════════════════════════════════
+const DURATION_MIN = SECTIONS.reduce((sum,s)=>{
+  const perQ = s.name==="Part B" ? TIME_PER_PARTB_Q : TIME_PER_PARTC_Q;
+  return sum + s.qs.length*perQ;
+}, 0);
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let candidateName  = "";
+let candidateCode  = "";
+let candidateEmail = "";
+let curSec = 0, curQ = 0;
+let states = SECTIONS.map(s=>s.qs.map(()=>({sel:null, marked:false, visited:false})));
+let examEndTime = null;
+let timerInterval = null;
+let startTime = null;
+let loginTime = null;
+let submitted = false;
+let violationCount = 0;
+let monitor = {tabSwitch:0, blur:0, devtools:0, printScreen:0, copy:0};
+
+// ═══════════════════════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════════════════════
+function validateLogin(){
+  const name  = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const code  = document.getElementById('login-code').value.trim();
+  const btn   = document.getElementById('btn-login');
+  const ok    = name.length>1 && email.includes('@') && code.length>3;
+  btn.disabled = !ok;
+  btn.classList.toggle('enabled', ok);
+}
+
+function isCodeUsed(code){
+  try{ return JSON.parse(localStorage.getItem('sct_used_na')||'[]').includes(code); }
+  catch(e){ return false; }
+}
+function markCodeUsed(code){
+  try{
+    const used = JSON.parse(localStorage.getItem('sct_used_na')||'[]');
+    if(!used.includes(code)) used.push(code);
+    localStorage.setItem('sct_used_na', JSON.stringify(used));
+  }catch(e){}
+}
+
+function doLogin(){
+  const name  = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const code  = document.getElementById('login-code').value.trim();
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+
+  if(Date.now() > TEST_EXPIRY_MS){
+    document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:40px;text-align:center;"><div style="font-size:22px;font-weight:800;color:#1E2875;">This test has expired</div><div style="color:#6B7280;">Contact Spaceman Academy for the next test.</div></div>';
+    return;
+  }
+
+  const isAdmin = (code === ADMIN_CODE);
+  const isValid = isAdmin || (typeof VALID_CODES !== 'undefined' && VALID_CODES.includes(code));
+
+  if(!isValid){
+    errEl.textContent = 'Invalid test code. Please check and try again.';
+    errEl.style.display = 'block'; return;
+  }
+  if(!isAdmin && isCodeUsed(code)){
+    errEl.textContent = 'This code has already been used. Each code allows one submission only.';
+    errEl.style.display = 'block'; return;
+  }
+
+  candidateName  = name;
+  candidateCode  = code;
+  candidateEmail = email;
+  loginTime      = new Date().toISOString();
+
+  document.getElementById('screen-login').classList.remove('active');
+  document.getElementById('screen-exam').classList.add('active');
+  startExam();
+}
+
+// ═══════════════════════════════════════════════════════════
+// EXAM SETUP
+// ═══════════════════════════════════════════════════════════
+function startExam(){
+  document.getElementById('tb-testname').textContent = TEST_NAME;
+  examEndTime = Date.now() + DURATION_MIN*60*1000;
+  startTime   = Date.now();
+  states[0][0].visited = true;
+  buildTabs();
+  buildWatermark();
+  initMonitoring();
+  render();
+  timerInterval = setInterval(tickTimer, 1000);
+}
+
+function buildTabs(){
+  let html = '';
+  SECTIONS.forEach((s,i)=>{
+    html += `<div class="stab ${i===curSec?'active':''}" onclick="switchSection(${i})">
+               ${s.name}<span class="stab-badge">${s.qs.length}Q · +${s.qmark}/\u2212${s.neg}</span>
+             </div>`;
+  });
+  document.getElementById('stabs').innerHTML = html;
+}
+
+function buildWatermark(){
+  const wm  = document.createElement('div');
+  wm.className = 'wm-overlay';
+  const text = (candidateName||'') + '  ·  ' + (candidateCode||'') + '  ·  SPACEMAN ACADEMY';
+  for(let i=0;i<12;i++){
+    const row = document.createElement('div');
+    row.className = 'wm-row';
+    if(i===0) row.style.marginTop = '-60px';
+    for(let j=0;j<6;j++){
+      const sp = document.createElement('span');
+      sp.textContent = text;
+      row.appendChild(sp);
+    }
+    wm.appendChild(row);
+  }
+  document.getElementById('screen-exam').appendChild(wm);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANTI-CHEAT MONITORING
+// ═══════════════════════════════════════════════════════════
+function initMonitoring(){
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && !submitted){
+      monitor.tabSwitch++;
+      triggerViolation('Tab switch detected. This activity is being logged. Please stay on the test page.');
+    }
+  });
+  window.addEventListener('blur', ()=>{ if(!submitted) monitor.blur++; });
+
+  document.addEventListener('keydown', (e)=>{
+    // Screenshot key
+    if(e.key==='PrintScreen'){
+      monitor.printScreen++;
+      triggerViolation('Screenshot attempt detected and logged. Screenshots are not permitted during the test.');
+    }
+    // DevTools
+    if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (e.key==='I'||e.key==='J'||e.key==='C'))){
+      e.preventDefault();
+      monitor.devtools++;
+      triggerViolation('Developer tools are disabled during the test.');
+    }
+    // Copy / Print / View-source
+    if(e.ctrlKey && (e.key==='c'||e.key==='C'||e.key==='x'||e.key==='X'||
+                      e.key==='u'||e.key==='U'||e.key==='p'||e.key==='P'||
+                      e.key==='s'||e.key==='S')){
+      e.preventDefault();
+      monitor.copy++;
+      triggerViolation('Copy/print actions are disabled during the test and have been logged.');
+    }
+  });
+  document.addEventListener('contextmenu', e=>e.preventDefault());
+  document.addEventListener('copy', e=>{ e.preventDefault(); monitor.copy++; });
+}
+
+function triggerViolation(msg){
+  if(submitted) return;
+  violationCount++;
+  document.getElementById('vio-pill').style.display = 'inline-block';
+  document.getElementById('vio-count').textContent  = violationCount;
+
+  // AUTO-SUBMIT if violations exceed 10
+  if(violationCount > 10){
+    document.getElementById('warning-text').textContent =
+      'Too many violations detected (' + violationCount + '). Your test is being submitted automatically.';
+    document.getElementById('warning-overlay').style.display = 'flex';
+    setTimeout(()=>{
+      document.getElementById('warning-overlay').style.display = 'none';
+      doSubmit();
+    }, 2500);
+    return;
+  }
+
+  document.getElementById('warning-text').textContent = msg + ' (' + violationCount + ' flag' + (violationCount>1?'s':'')+' recorded.)';
+  document.getElementById('warning-overlay').style.display = 'flex';
+}
+function closeWarning(){ document.getElementById('warning-overlay').style.display = 'none'; }
+
+// ═══════════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════════
+function tickTimer(){
+  const remaining = examEndTime - Date.now();
+  if(remaining<=0){ clearInterval(timerInterval); doSubmit(); return; }
+  const totalSecs = Math.floor(remaining/1000);
+  const m = String(Math.floor(totalSecs/60)).padStart(2,'0');
+  const s = String(totalSecs%60).padStart(2,'0');
+  document.getElementById('timer-val').textContent = m+':'+s;
+  document.getElementById('timer-pill').classList.toggle('warn', remaining<120000);
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER / NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function render(){
+  const sec = SECTIONS[curSec];
+  const q   = sec.qs[curQ];
+  const st  = states[curSec][curQ];
+
+  document.getElementById('q-topic').textContent = q.topic;
+  document.getElementById('q-num').textContent   = sec.name+' — Question '+(curQ+1)+' of '+sec.qs.length;
+  document.getElementById('marks-pos').textContent = '+'+sec.qmark;
+  document.getElementById('marks-neg').textContent = '\u2212'+sec.neg;
+  document.getElementById('q-text').textContent  = q.t;
+
+  const optsHtml = q.o.map((opt,i)=>{
+    const sel = st.sel===i ? ' selected' : '';
+    return `<div class="opt${sel}" onclick="selectOpt(${i})">
+              <div class="opt-badge">${'ABCD'[i]}</div>
+              <div class="opt-text">${opt}</div>
+            </div>`;
+  }).join('');
+  document.getElementById('q-opts').innerHTML = optsHtml;
+  document.getElementById('btn-mark').classList.toggle('active', st.marked);
+
+  const prevBtn = document.getElementById('btn-prev');
+  prevBtn.classList.toggle('enabled', curQ>0 || curSec>0);
+
+  const nextBtn = document.getElementById('btn-next');
+  const isLastQOfSection = curQ === sec.qs.length-1;
+  const isLastSection    = curSec === SECTIONS.length-1;
+  if(!isLastQOfSection){
+    nextBtn.textContent = 'Save & Next →';
+    nextBtn.className   = 'btn-next';
+    nextBtn.onclick     = goNext;
+  } else if(!isLastSection){
+    nextBtn.textContent = 'Move to '+SECTIONS[curSec+1].name+' →';
+    nextBtn.className   = 'btn-next btn-move';
+    nextBtn.onclick     = moveToNextSection;
+  } else {
+    nextBtn.textContent = 'Submit Test';
+    nextBtn.className   = 'btn-next';
+    nextBtn.onclick     = confirmSubmit;
+  }
+  buildTabs();
+  buildPalette();
+}
+
+function selectOpt(i){ states[curSec][curQ].sel = i; render(); }
+function clearResponse(){ states[curSec][curQ].sel = null; render(); }
+function toggleMark(){ states[curSec][curQ].marked = !states[curSec][curQ].marked; render(); }
+
+function goNext(){
+  const sec = SECTIONS[curSec];
+  if(curQ < sec.qs.length-1){ curQ++; states[curSec][curQ].visited=true; render(); }
+}
+function goPrev(){
+  if(curQ>0){ curQ--; states[curSec][curQ].visited=true; render(); }
+  else if(curSec>0){ curSec--; curQ=SECTIONS[curSec].qs.length-1; states[curSec][curQ].visited=true; render(); }
+}
+function moveToNextSection(){
+  showAlert('Section saved. Moving to '+SECTIONS[curSec+1].name+'.');
+  setTimeout(()=>{ curSec++; curQ=0; states[curSec][0].visited=true; render(); }, 700);
+}
+function switchSection(i){ curSec=i; curQ=0; states[curSec][0].visited=true; render(); }
+function jumpTo(i){ curQ=i; states[curSec][curQ].visited=true; render(); }
+
+function buildPalette(){
+  let html = '';
+  SECTIONS[curSec].qs.forEach((q,i)=>{
+    const st=states[curSec][i];
+    let cls='pnum';
+    if(st.marked) cls+=' marked';
+    else if(st.sel!==null) cls+=' answered';
+    else if(st.visited) cls+=' not-answered';
+    if(i===curQ) cls+=' current';
+    html+=`<div class="${cls}" onclick="jumpTo(${i})">${i+1}</div>`;
+  });
+  document.getElementById('palette-grid').innerHTML = html;
+  document.getElementById('palette-title').textContent = 'Palette — '+SECTIONS[curSec].name;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SUBMIT / SCORING
+// ═══════════════════════════════════════════════════════════
+function confirmSubmit(){
+  if(confirm('Submit the test? This cannot be undone.')) doSubmit();
+}
+
+let allTopicStats = {};
+let allQuestionResults = [];
+
+function doSubmit(){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  if(candidateCode && candidateCode!==ADMIN_CODE) markCodeUsed(candidateCode);
+
+  let totalCorrect=0, totalIncorrect=0, totalSkipped=0, totalScore=0;
+  allTopicStats     = {};
+  allQuestionResults = [];
+
+  SECTIONS.forEach((sec,si)=>{
+    sec.qs.forEach((q,qi)=>{
+      const sel = states[si][qi].sel;
+      let status;
+      if(sel===null){ totalSkipped++; status='skipped'; }
+      else if(sel===q.a){ totalCorrect++; totalScore+=sec.qmark; status='correct'; }
+      else { totalIncorrect++; totalScore-=sec.neg; status='wrong'; }
+
+      if(!allTopicStats[q.topic]) allTopicStats[q.topic]={correct:0,total:0};
+      allTopicStats[q.topic].total++;
+      if(status==='correct') allTopicStats[q.topic].correct++;
+
+      allQuestionResults.push({
+        section:sec.name, qnumInSection:qi+1, topic:q.topic, questionText:q.t,
+        status, sel, correctAnswer:q.a, options:q.o, explanation:q.explanation
+      });
+    });
+  });
+
+  const maxScore   = SECTIONS.reduce((s,sec)=>s+sec.qs.length*sec.qmark, 0);
+  const elapsedSecs= Math.round((Date.now()-startTime)/1000);
+  const em = String(Math.floor(elapsedSecs/60)).padStart(2,'0');
+  const es = String(elapsedSecs%60).padStart(2,'0');
+  const logoutTime = new Date().toISOString();
+
+  document.getElementById('res-score').textContent   = totalScore.toFixed(1);
+  document.getElementById('res-max').textContent     = '/ '+maxScore;
+  document.getElementById('res-correct').textContent   = totalCorrect;
+  document.getElementById('res-incorrect').textContent = totalIncorrect;
+  document.getElementById('res-skipped').textContent   = totalSkipped;
+  document.getElementById('res-time').textContent      = em+':'+es;
+
+  buildTier(totalScore, maxScore);
+  buildTopicBars();
+  buildPerfList();
+
+  sendToSheet(totalScore.toFixed(1), totalCorrect, totalIncorrect, totalSkipped,
+              em+':'+es, maxScore, logoutTime);
+
+  document.getElementById('screen-exam').classList.remove('active');
+  document.getElementById('screen-result').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════════
+// TIERS
+// ═══════════════════════════════════════════════════════════
+const TIERS = [
+  { min:85, label:"🏆 JRF Level", bg:"#1E2875", color:"#fff",
+    lines:["This is exactly the kind of performance that puts you in JRF range. Keep this rhythm.",
+           "Outstanding. If you sustain this accuracy, a JRF rank is well within reach."]},
+  { min:70, label:"🎯 NET Qualifying Level", bg:"#DCFCE7", color:"#15803d",
+    lines:["You're comfortably inside NET-qualifying territory. Tighten a few weak spots and JRF is next.",
+           "Solid, exam-ready performance. A bit more precision and you'll move into JRF range."]},
+  { min:50, label:"📈 Almost There — Borderline", bg:"#FEF3C7", color:"#92400e",
+    lines:["You're right at the edge. A few more focused sessions will tip you over.",
+           "Close — very close. Revisit the topics you missed and this gap closes fast."]},
+  { min:30, label:"🌱 Building Foundation", bg:"#EEF1FE", color:"#1E2875",
+    lines:["Good foundation forming. Focus on weak topics below — that's where real gains happen.",
+           "You're building the base every NET qualifier started with. Keep showing up."]},
+  { min:0,  label:"💪 Early Days", bg:"#F3F4F6", color:"#4B5563",
+    lines:["Every qualifier had a first attempt that looked like this. What matters is what you do next.",
+           "Today's score is your starting line, not your ceiling."]}
+];
+
+function buildTier(score, maxScore){
+  const pct  = Math.max(0,(score/maxScore)*100);
+  const tier = TIERS.find(t=>pct>=t.min)||TIERS[TIERS.length-1];
+  const line = tier.lines[Math.floor(Math.random()*tier.lines.length)];
+  const badge= document.getElementById('tier-badge');
+  badge.textContent  = tier.label;
+  badge.style.background = tier.bg;
+  badge.style.color  = tier.color;
+  document.getElementById('tier-msg').textContent = line;
+  document.getElementById('res-quickmsg').textContent =
+    pct>=70 ? "Great work — level and topic breakdown below." :
+    pct>=30 ? "Good effort — see where to focus below." :
+    "Let's turn this into progress — see breakdown below.";
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOPIC BARS
+// ═══════════════════════════════════════════════════════════
+function buildTopicBars(){
+  let html='';
+  Object.keys(allTopicStats).forEach(topic=>{
+    const stat=allTopicStats[topic];
+    const pct=Math.round((stat.correct/stat.total)*100);
+    html+=`<div class="topic-bar-row">
+      <div class="topic-bar-label"><span>${topic}</span><span>${stat.correct}/${stat.total}</span></div>
+      <div class="topic-bar-track"><div class="topic-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('topic-bars').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PERFORMANCE LIST (compact — no full question text)
+// ═══════════════════════════════════════════════════════════
+function buildPerfList(){
+  let html=''; let qCounter=0;
+  allQuestionResults.forEach(r=>{
+    qCounter++;
+    const statusLabel = r.status==='correct' ? 'Correct' : r.status==='wrong' ? 'Incorrect' : 'Skipped';
+    let detail='';
+    if(r.status==='skipped'){
+      detail = `<div class="perf-detail"><div class="perf-skipped-note">Not attempted.</div>
+        <div class="perf-correct-answer">✓ Correct answer: ${r.options[r.correctAnswer]}</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    } else if(r.status==='correct'){
+      detail = `<div class="perf-detail">
+        <div class="perf-correct-answer">✓ Your answer: ${r.options[r.sel]} — Correct!</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    } else {
+      detail = `<div class="perf-detail">
+        <div class="perf-your-answer">✗ Your answer: ${r.options[r.sel]}</div>
+        <div class="perf-correct-answer">✓ Correct answer: ${r.options[r.correctAnswer]}</div>
+        <div class="perf-explanation">${r.explanation}</div></div>`;
+    }
+    html+=`<div class="perf-row">
+      <div class="perf-row-header">
+        <div class="perf-row-left">
+          <span class="perf-qnum">Q${qCounter}</span>
+          <span class="perf-topic">${r.topic}</span>
+          <span style="font-size:11px;color:var(--text3);">${r.section}</span>
+        </div>
+        <span class="perf-status ${r.status}">${statusLabel}</span>
+      </div>
+      ${detail}
+    </div>`;
+  });
+  document.getElementById('perf-list').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// GOOGLE SHEETS SYNC
+// Paste your Apps Script URL in WEB_APP_URL above
+// ═══════════════════════════════════════════════════════════
+function sendToSheet(score, correct, incorrect, skipped, timeTaken, maxScore, logoutTime){
+  if(!WEB_APP_URL || WEB_APP_URL.includes('PASTE')) return;
+  try{
+    // Build flat fields — one field per value (no nested JSON)
+    // Uses a hidden iframe + form so CORS never blocks it
+    const fields = {
+      name:                candidateName,
+      email:               candidateEmail,
+      testCode:            candidateCode,
+      testName:            TEST_NAME,
+      loginTime:           loginTime,
+      logoutTime:          logoutTime,
+      timeTaken:           timeTaken,
+      totalScore:          score,
+      maxScore:            maxScore,
+      correct:             correct,
+      incorrect:           incorrect,
+      skipped:             skipped,
+      totalAttempted:      correct + incorrect,
+      violations:          violationCount,
+      tabSwitches:         monitor.tabSwitch,
+      blurEvents:          monitor.blur,
+      screenshotAttempts:  monitor.printScreen,
+      copyAttempts:        monitor.copy,
+      devtoolsAttempts:    monitor.devtools,
+      topicStats:          JSON.stringify(allTopicStats),
+      submittedAt:         new Date().toISOString()
+    };
+
+    // Create a hidden iframe so the form submit doesn't navigate away
+    const iframeName = 'hidden_submit_frame_' + Date.now();
+    const iframe = document.createElement('iframe');
+    iframe.name = iframeName;
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+
+    // Build a hidden form targeting the iframe
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = WEB_APP_URL;
+    form.target = iframeName;
+    form.style.display = 'none';
+
+    // Add each field as a hidden input
+    Object.entries(fields).forEach(([key, val]) => {
+      const input = document.createElement('input');
+      input.type  = 'hidden';
+      input.name  = key;
+      input.value = val == null ? '' : String(val);
+      form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+
+    // Clean up after 10 seconds
+    setTimeout(() => {
+      try { document.body.removeChild(form); } catch(e){}
+      try { document.body.removeChild(iframe); } catch(e){}
+    }, 10000);
+
+  }catch(err){
+    console.error('Sheet sync error:', err);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// DOWNLOAD REPORT (question + correct answer only, no explanations)
+// ═══════════════════════════════════════════════════════════
+function downloadReport(){
+  const score    = document.getElementById('res-score').textContent;
+  const maxScore = document.getElementById('res-max').textContent;
+  const correct  = document.getElementById('res-correct').textContent;
+  const incorrect= document.getElementById('res-incorrect').textContent;
+  const skipped  = document.getElementById('res-skipped').textContent;
+  const time     = document.getElementById('res-time').textContent;
+  const tier     = document.getElementById('tier-badge').textContent;
+
+  let out  = 'SPACEMAN ACADEMY — AMINO ACIDS TEST REPORT\n';
+  out     += '='.repeat(52)+'\n\n';
+  out     += 'Name:   '+candidateName+'\n';
+  out     += 'Score:  '+score+' '+maxScore+'\n';
+  out     += 'Level:  '+tier+'\n';
+  out     += 'Correct: '+correct+'  |  Incorrect: '+incorrect+'  |  Skipped: '+skipped+'\n';
+  out     += 'Time Taken: '+time+'\n\n';
+  out     += 'TOPIC-WISE PERFORMANCE\n'+'-'.repeat(40)+'\n';
+  Object.keys(allTopicStats).forEach(topic=>{
+    const s=allTopicStats[topic];
+    out += topic+': '+s.correct+'/'+s.total+'\n';
+  });
+  out     += '\nQUESTIONS & CORRECT ANSWERS\n'+'-'.repeat(40)+'\n';
+  let qc=0;
+  allQuestionResults.forEach(r=>{
+    qc++;
+    out += '\nQ'+qc+'. '+r.questionText+'\n';
+    out += 'Correct Answer: '+r.options[r.correctAnswer]+'\n';
+  });
+  out     += '\n\nSpaceman Academy for Life Sciences\n';
+  out     += 'Generated: '+new Date().toLocaleString()+'\n';
+
+  const blob = new Blob([out],{type:'text/plain'});
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = 'AminoAcids_Report_'+(candidateName||'Student').replace(/\s+/g,'_')+'.txt';
+  a.click();
+}
+
+// ═══════════════════════════════════════════════════════════
+// ALERT MODAL
+// ═══════════════════════════════════════════════════════════
+function showAlert(msg){
+  document.getElementById('alert-msg').textContent = msg;
+  document.getElementById('alert-overlay').style.display = 'flex';
+}
+function closeAlert(){ document.getElementById('alert-overlay').style.display='none'; }
+</script>
+</body>
+</html>
